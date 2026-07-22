@@ -1,4 +1,4 @@
-const CATEGORIES = [
+export const CATEGORIES = [
   { name: 'Grocery', img: 'https://rukminim2.flixcart.com/flap/128/128/image/29327f40e9c4d26b.png' },
   { name: 'Mobiles', img: 'https://rukminim2.flixcart.com/flap/128/128/image/22fddf3c7da4c4f4.png' },
   { name: 'Fashion', img: 'https://rukminim2.flixcart.com/fk-p-flap/128/128/image/0d75b34f7d8fbcb3.png' },
@@ -11,13 +11,13 @@ const CATEGORIES = [
   { name: 'Two Wheelers', img: 'https://rukminim2.flixcart.com/flap/128/128/image/05d708653beff580.png' },
 ];
 
-const SLIDES = [
+export const SLIDES = [
   { bg: 'images/electronics-fashion.avif', tag: 'Big Billion Days', title: 'Up to 80% OFF', sub: 'On top electronics and fashion', btn: 'Shop Now', cat: 'Electronics' },
   { bg: 'images/mobile-corousel.jpg', tag: 'Mobile Sale', title: 'Smartphones from Rs. 6,999', sub: 'Top brands, best prices', btn: 'Explore', cat: 'Mobiles' },
   { bg: 'images/furnish-home.jpg', tag: 'Home Makeover', title: 'Furnish Your Home', sub: 'Up to 60% off on furniture and decor', btn: 'Shop Now', cat: 'Home' },
 ];
 
-const PRODUCTS = [
+export const PRODUCTS = [
   { id: 1, name: 'Samsung Galaxy S24 Ultra 5G', cat: 'Electronics', subcat: 'Mobiles', price: 99999, orig: 134999, img: 'images/-original-imahgfmxumntk7sy.webp', rating: 1.5, reviews: 12840, specs: { Display: '6.8 inch QHD+ AMOLED', Processor: 'Snapdragon 8 Gen 3', RAM: '12 GB', Storage: '256 GB', Battery: '5000 mAh' } },
   { id: 2, name: 'Apple iPhone 15 Pro Max 256GB', cat: 'Electronics', subcat: 'Mobiles', price: 134900, orig: 159900, img: 'images/-original-imahggetzffhxaar.webp', rating: 3.7, reviews: 9820, specs: { Display: '6.7 inch Super Retina XDR', Chip: 'A17 Pro', RAM: '8 GB', Storage: '256 GB', Battery: '4422 mAh' } },
   { id: 3, name: 'Sony WH-1000XM5 Wireless Headphones', cat: 'Electronics', subcat: 'Audio', price: 24990, orig: 34990, img: 'images/-original-imahgr29cddeazsx.webp', rating: 4.6, reviews: 5430, specs: { Type: 'Over-ear', ANC: 'Yes', Battery: '30 hrs', Driver: '40 mm', Codec: 'LDAC / AAC' } },
@@ -38,7 +38,7 @@ const PRODUCTS = [
   { id: 18, name: 'Morphy Richards Divo Espresso Machine', cat: 'Home', subcat: 'Appliances', price: 6990, orig: 12990, img: 'images/last.webp', rating: 1.0, reviews: 876, specs: { Type: 'Espresso', Pressure: '15 bar', Power: '1050 W', Color: 'Black' } },
 ];
 
-const OFFER_BANNERS = [
+export const OFFER_BANNERS = [
   { title: 'Electronics Bonanza', sub: 'Shop top brands at unbeatable prices', cat: 'Electronics', icon: 'bi-lightning-charge-fill', gradient: 'linear-gradient(135deg,#2874f0,#0e46a3)' },
   { title: 'Fashion Sale - Up to 70% OFF', sub: 'Trendiest picks, lowest prices', cat: 'Fashion', icon: 'bi-bag-heart-fill', gradient: 'linear-gradient(135deg,#ff6161,#c0392b)' },
   { title: 'Home & Kitchen Deals', sub: 'Transform your space for less', cat: 'Home', icon: 'bi-house-heart-fill', gradient: 'linear-gradient(135deg,#26a541,#1a7a30)' },
