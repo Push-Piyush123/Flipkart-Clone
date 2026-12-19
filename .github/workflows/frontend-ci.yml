@@ -1,0 +1,39 @@
+name: Flipkart Clone CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check JavaScript syntax
+        run: |
+          find . -path './.git' -prune -o -name '*.js' -type f -print0 | xargs -0 -r -n1 node --check
+
+      - name: Validate HTML
+        uses: html-validate/actions@v2
+        with:
+          files: 'index.html'
+
+      - name: Check required project files
+        run: |
+          test -f index.html
+          test -f styles.css
+          test -f app.js
+          test -f data.js
+          test -d js
+          test -d images
+          echo "All required project files are present."
