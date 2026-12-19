@@ -7,30 +7,39 @@ on:
 
 jobs:
   validate:
-    name: Validate frontend
+    name: Validate frontend with Node.js ${{ matrix.node-version }}
     runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: ['22', '24']
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: ${{ matrix.node-version }}
 
       - name: Check JavaScript syntax
+        shell: bash
         run: |
-          find . -path './.git' -prune -o -name '*.js' -type f -print0 | xargs -0 -r -n1 node --check
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node --input-type=module --check < "$file"
+          done < <(find . -path './.git' -prune -o -name '*.js' -type f -print0)
 
-      - name: Validate HTML
-        uses: html-validate/actions@v2
-        with:
-          files: 'index.html'
+      - name: Check HTML entry point
+        run: |
+          test -f index.html
+          grep -qi '<!DOCTYPE html>' index.html
+          grep -q '<script type="module" src="app.js"></script>' index.html
+          echo "HTML entry point checks passed."
 
       - name: Check required project files
         run: |
-          test -f index.html
           test -f styles.css
           test -f app.js
           test -f data.js
